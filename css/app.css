@@ -51,8 +51,19 @@ body {
 @media (max-width: 1023px) { .side { display: none; } }
 @media (max-width: 520px) {
   .stage { padding: 0; align-items: flex-start; justify-content: flex-start; }
+  /* The 390px frame is scaled to the screen; clip it so it never widens the page on narrower phones */
+  #device-wrap { max-width: 100vw; overflow: hidden; }
   #device { border-radius: 0; box-shadow: none; }
 }
+
+/* Phone: the top 40px (drawn status bar) sits above the screen. Hide it, and give the Booking tabs
+   room so they don't start right at the top edge. */
+#device.is-phone #status-bar { display: none; }
+#device.is-phone #booking-head { height: 104px !important; }
+#device.is-phone #booking-tabs { top: 44px; }
+#device.is-phone #booking-scroll { padding-top: 104px; }
+/* Home scrolls under the tab bar on short phones, so the bar needs its own background there */
+#device.is-phone #tabbar[data-look="home"] { background: #eaf3c2; border-top-color: #e2d3d9; }
 
 /* ---------- Screens ---------- */
 

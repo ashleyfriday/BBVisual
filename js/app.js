@@ -13,6 +13,7 @@
   const device = $('#device');
   const wrap = $('#device-wrap');
   const CARD_STEP = 322; // 310 card + 12 gap
+  const PHONE_TOP_CUT = 40; // height of the drawn status bar, hidden on phones
 
   const state = {
     scale: 1,
@@ -31,12 +32,22 @@
   /* ================= Device sizing ================= */
 
   function fit() {
-    const vw = window.innerWidth, vh = window.innerHeight;
-    const s = vw <= 520 ? vw / 390 : Math.min(1, (vh - 48) / 844, (vw - 48) / 390);
+    const vw = window.innerWidth;
+    const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    const phone = vw <= 520;
+    const s = phone ? vw / 390 : Math.min(1, (vh - 48) / 844, (vw - 48) / 390);
+    // On a phone the frame is as tall as the screen, so the tab bar stays pinned to the bottom;
+    // screens taller than that scroll inside it. The phone shows its own clock and battery, so the
+    // drawn status bar (top 40px) is pushed off the top and the screen starts at the header.
+    // Elsewhere the frame keeps the designed 844px height, status bar and all.
+    const cut = phone ? PHONE_TOP_CUT : 0;
+    const h = phone ? vh / s + cut : 844;
     state.scale = s;
-    device.style.transform = `scale(${s})`;
+    device.classList.toggle('is-phone', phone);
+    device.style.transform = `translateY(${-cut * s}px) scale(${s})`;
+    device.style.height = h + 'px';
     wrap.style.width = 390 * s + 'px';
-    wrap.style.height = 844 * s + 'px';
+    wrap.style.height = (h - cut) * s + 'px';
   }
 
   function relRect(el) {
@@ -314,7 +325,12 @@
       else settleBox();
     };
     box.addEventListener('pointerup', end);
-    box.addEventListener('pointercancel', (e) => { start && end(e); });
+    // The browser took the touch over (e.g. to scroll the page): not a tap, just let the box settle
+    box.addEventListener('pointercancel', () => {
+      if (!start) return;
+      start = null;
+      if (dragging) settleBox();
+    });
     box.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapBox(box); }
       if (e.key === 'ArrowRight') setWeek(state.week + 1, 1);
@@ -725,6 +741,7 @@
   function init() {
     fit();
     window.addEventListener('resize', fit);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', fit); // phone browser bars showing/hiding
     renderShell();
 
     applyWeek($('#home-box'), state.week);

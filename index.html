@@ -72,7 +72,10 @@
       <div id="device" class="relative h-[844px] w-[390px] overflow-hidden rounded-[44px] bg-durian text-wine">
 
         <!-- ============ HOME ============ -->
-        <section id="screen-home" class="screen bg-durian" data-screen="home" aria-label="Home">
+        <!-- Home and Library scroll when the phone is shorter than the 844px design; a spacer keeps
+             their content clear of the tab bar -->
+        <section id="screen-home" class="screen no-scrollbar overflow-y-auto overflow-x-hidden bg-durian" data-screen="home" aria-label="Home">
+          <div class="pointer-events-none absolute left-0 top-[843px] h-px w-px" aria-hidden="true"></div>
           <header class="absolute left-0 top-0 z-20 h-[124px] w-[390px]">
             <img class="absolute left-0 top-0" src="assets/icons/topnav-panel.svg" width="390" height="114" alt="">
             <div data-slot="greeting"></div>
@@ -205,7 +208,8 @@
         </section>
 
         <!-- ============ LIBRARY (placeholder) ============ -->
-        <section id="screen-library" class="screen bg-cream" data-screen="library" aria-label="Library">
+        <section id="screen-library" class="screen no-scrollbar overflow-y-auto overflow-x-hidden bg-cream" data-screen="library" aria-label="Library">
+          <div class="pointer-events-none absolute left-0 top-[843px] h-px w-px" aria-hidden="true"></div>
           <header class="absolute left-0 top-0 z-20 h-[124px] w-[390px]">
             <img class="absolute left-0 top-0" src="assets/icons/topnav-panel.svg" width="390" height="114" alt="">
             <div data-slot="greeting"></div>
@@ -223,12 +227,16 @@
 
         <!-- ============ WEEK CARDS (opens from the box) ============ -->
         <section id="week-view" class="absolute inset-0 z-40 bg-durian" style="visibility:hidden" aria-label="This week" aria-modal="true" role="dialog">
-          <h2 id="week-view-title" class="absolute left-[24px] top-[56px] whitespace-nowrap text-[32px] font-semibold leading-[38px] tracking-[-0.48px]">Week 25</h2>
-          <button id="week-close" class="tap absolute left-[322px] top-[54px] flex size-[44px] items-center justify-center rounded-full bg-cream" aria-label="Close">
-            <img src="assets/icons/x.svg" width="20" height="20" alt="">
-          </button>
-          <div id="week-cards" class="no-scrollbar snap-cards absolute left-0 top-[114px] flex h-[524px] w-[390px] items-center gap-[12px] overflow-x-auto overflow-y-hidden px-[40px]"></div>
-          <div id="week-dots" class="absolute left-0 top-[654px] flex w-[390px] items-center justify-center gap-[8px]"></div>
+          <!-- Scrolls on short phones; the help drawer below stays pinned to the bottom -->
+          <div id="week-scroll" class="no-scrollbar absolute inset-0 overflow-y-auto overflow-x-hidden">
+            <h2 id="week-view-title" class="absolute left-[24px] top-[56px] whitespace-nowrap text-[32px] font-semibold leading-[38px] tracking-[-0.48px]">Week 25</h2>
+            <button id="week-close" class="tap absolute left-[322px] top-[54px] flex size-[44px] items-center justify-center rounded-full bg-cream" aria-label="Close">
+              <img src="assets/icons/x.svg" width="20" height="20" alt="">
+            </button>
+            <div id="week-cards" class="no-scrollbar snap-cards absolute left-0 top-[114px] flex h-[524px] w-[390px] items-center gap-[12px] overflow-x-auto overflow-y-hidden px-[40px]"></div>
+            <div id="week-dots" class="absolute left-0 top-[654px] flex w-[390px] items-center justify-center gap-[8px]"></div>
+            <div class="pointer-events-none absolute left-0 top-[781px] h-px w-px" aria-hidden="true"></div>
+          </div>
 
           <div id="help-dimmer" class="absolute inset-0 bg-dusk/50" style="visibility:hidden;opacity:0"></div>
           <div id="help-drawer" class="absolute bottom-[-26px] left-0 flex h-[136px] w-[390px] flex-col items-center gap-[10px] overflow-hidden rounded-t-[32px] bg-cream px-[24px] pt-[10px]">
@@ -263,7 +271,7 @@
         </section>
 
         <!-- Status bar sits on top of everything -->
-        <div class="pointer-events-none absolute left-0 top-0 z-50 flex w-[390px] items-center justify-between px-[30px] pb-[6px] pt-[18px]">
+        <div id="status-bar" class="pointer-events-none absolute left-0 top-0 z-50 flex w-[390px] items-center justify-between px-[30px] pb-[6px] pt-[18px]">
           <span class="text-[15px] font-semibold text-wine">9:41</span>
           <span class="h-[11px] w-[24px] rounded-[3px] bg-wine"></span>
         </div>
