@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="310" height="524" viewBox="0 0 310 524" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Bump" clip-path="url(#clip0_0_95)">
+<path id="Vector" d="M206 512C283.32 512 346 449.32 346 372C346 294.68 283.32 232 206 232C128.68 232 66 294.68 66 372C66 449.32 128.68 512 206 512Z" fill="#A284E6"/>
+<g id="Group">
+<path id="Vector_2" d="M64 288C57.3333 300 52.6667 312.667 50 326" stroke-width="7" stroke-linecap="round" stroke="#FFFDEC"/>
+<path id="Vector_3" d="M46 276C38 292 32.3333 308.667 29 326" stroke-width="7" stroke-linecap="round" stroke="#FFFDEC"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_95">
+<rect width="310" height="524" fill="white"/>
+</clipPath>
+</defs>
+</svg>
