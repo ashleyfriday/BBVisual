@@ -284,27 +284,21 @@ window.BB = window.BB || {};
       </div>
       <p class="wa-in mt-[12px] text-[17px] leading-[24px]">Chat with our midwives on WhatsApp about anything on your mind, big or small.</p>
 
-      <div class="wa-in mt-[20px] rounded-[20px] bg-durian p-[16px]">
-        <p class="text-[15px] font-semibold leading-[20px]">When we’re online</p>
-        <div class="mt-[8px] flex flex-col gap-[4px]">
-          ${w.hours.map(([d, t]) => `<div class="flex justify-between text-[15px] leading-[21px]"><span>${d}</span><span class="font-semibold">${t}</span></div>`).join('')}
-        </div>
-        <p class="mt-[8px] text-[14px] leading-[19px]">${w.replyTime}</p>
-      </div>
-
       <p class="wa-in mt-[20px] text-[15px] font-semibold leading-[20px]">Good things to ask about</p>
-      <div class="wa-in mt-[10px] flex flex-wrap gap-[8px]">
-        ${w.topics.map((t) => `<span class="rounded-[18px] bg-periwinkle-tint px-[14px] py-[7px] text-[15px] font-medium leading-[20px]">${t}</span>`).join('')}
+      <!-- One row of pills, scrolled sideways, running edge to edge of the sheet -->
+      <div class="wa-in no-scrollbar -mx-[24px] mt-[10px] flex gap-[8px] overflow-x-auto px-[24px]">
+        ${w.topics.map((t) => `<span class="shrink-0 whitespace-nowrap rounded-[18px] bg-periwinkle-tint px-[14px] py-[7px] text-[15px] font-medium leading-[20px]">${t}</span>`).join('')}
       </div>
 
-      <div class="wa-in mt-[20px] rounded-[20px] bg-wine p-[16px] text-cream">
+      <div class="wa-in mt-[20px] rounded-[20px] bg-pill p-[16px]">
         <p class="text-[15px] font-semibold leading-[20px]">Something urgent?</p>
-        <p class="mt-[4px] text-[15px] leading-[21px]">For bleeding, fewer baby movements or severe pain, don’t wait for a reply. Call your hospital straight away.</p>
+        <p class="mt-[4px] text-[15px] leading-[21px]">For bleeding, fewer baby movements or severe pain, don’t wait for a reply.</p>
+        <button class="tap mt-[12px] flex h-[44px] items-center justify-center rounded-[22px] border-[1.5px] border-wine px-[18px] text-[16px] font-semibold leading-[22px]" data-action="toast" data-msg="Calling your hospital…">Call your hospital</button>
       </div>
 
       <!-- Pinned to the bottom of the sheet, so it stays in view when the sheet scrolls on short phones -->
       <div class="wa-in sticky bottom-0 -mx-[24px] mt-[12px] flex flex-col items-center gap-[6px] bg-cream px-[24px] pb-[20px] pt-[12px]">
-        ${btn('Message us on WhatsApp', 'w-full bg-periwinkle text-ink', 'id="wa-go"')}
+        ${btn('Message us on WhatsApp', 'w-full bg-[#25D366] text-ink', 'id="wa-go"')}
         <button class="tap flex h-[44px] items-center text-[17px] font-medium leading-[24px] text-wine underline" id="wa-close">Not now</button>
       </div>`;
   };
