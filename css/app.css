@@ -17,7 +17,6 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 72px;
   padding: 24px;
   box-sizing: border-box;
 }
@@ -33,22 +32,6 @@ body {
   isolation: isolate;
 }
 
-/* Side panel (desktop only) */
-.side { width: 300px; flex: none; }
-.side-kicker { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #604693; margin: 0 0 10px; }
-.side-title { font-size: 44px; line-height: 48px; font-weight: 600; letter-spacing: -1.2px; margin: 0 0 14px; }
-.side-copy { font-size: 16px; line-height: 23px; margin: 0 0 28px; opacity: .85; }
-.side-group { margin-bottom: 26px; }
-.side-label { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 10px; opacity: .7; }
-.seg { display: inline-flex; padding: 4px; border-radius: 999px; background: #fffdec; box-shadow: inset 0 0 0 1px #e2d3d9; }
-.seg-btn { border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 500; color: #6e253f; padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: background .25s, color .25s; }
-.seg-btn.is-on { background: #6e253f; color: #fffdec; }
-.side-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
-.side-list button { border: 0; background: transparent; font: inherit; font-size: 15px; color: #6e253f; padding: 6px 0; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 10px; }
-.side-list button::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #bada39; box-shadow: 0 0 0 3px rgba(186, 218, 57, .3); flex: none; }
-.side-list button:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-@media (max-width: 1023px) { .side { display: none; } }
 @media (max-width: 520px) {
   .stage { padding: 0; align-items: flex-start; justify-content: flex-start; }
   /* The 390px frame is scaled to the screen; clip it so it never widens the page on narrower phones */

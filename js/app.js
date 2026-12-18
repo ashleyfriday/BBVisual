@@ -736,42 +736,6 @@
     });
   }
 
-  /* ================= Demo panel ================= */
-
-  function bindDemo() {
-    $$('[data-demo-bookings]').forEach((b) => b.addEventListener('click', () => {
-      state.hasBookings = b.dataset.demoBookings === '1';
-      $$('[data-demo-bookings]').forEach((x) => x.classList.toggle('is-on', x === b));
-      renderMyBookings();
-      closeWeek(() => {
-        state.bookingTab = 'mine';
-        if (state.screen === 'booking') setBookingTab('mine', { force: true });
-        else showScreen('booking');
-      });
-    }));
-    $$('[data-demo]').forEach((b) => b.addEventListener('click', () => {
-      const d = b.dataset.demo;
-      if (d === 'home') closeWeek(() => {
-        showScreen('home');
-        if (state.week !== BB.user.week) setWeek(BB.user.week);
-        setTimeout(() => openWeek($('#home-box')), 900);
-      });
-      if (d === 'swipe') closeWeek(() => {
-        showScreen('home');
-        setTimeout(() => setWeek(state.week + 1, 1), 500);
-        toast('Swipe left or right on the box to change week');
-      });
-      if (d === 'journey') closeWeek(() => showScreen('journey'));
-      if (d === 'help') {
-        const go = () => setTimeout(() => toggleDrawer(true), 1300);
-        if (state.weekOpen) toggleDrawer(true);
-        else if (state.screen === 'journey') { openWeek($('#journey-box')); go(); }
-        else { showScreen('home'); if (state.week !== BB.user.week) setWeek(BB.user.week); setTimeout(() => openWeek($('#home-box')), 700); setTimeout(() => toggleDrawer(true), 2000); }
-      }
-      if (d === 'explore') goExplore();
-    }));
-  }
-
   /* ================= Start ================= */
 
   function init() {
@@ -794,7 +758,6 @@
     bindBooking();
     bindActions();
     bindWhatsApp();
-    bindDemo();
 
     $('#screen-home').classList.add('is-active');
     state.screen = 'home';
