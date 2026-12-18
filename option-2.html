@@ -2,22 +2,276 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f1e4">
-  <title>Option 2 · Beloved Bumps Visuals</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf7ec">
+  <title>Option 2 · Beloved Bumps - Visual Design</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/picker.css">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Work Sans"', 'system-ui', 'sans-serif'] },
+          colors: {
+            // The cards (week cards, booking and explore cards) keep Option 1's design and colours exactly
+            wine: '#6e253f',
+            'deep-wine': '#45091f',
+            ink: '#22030e',
+            plum: '#604693',
+            periwinkle: '#a284e6',
+            'periwinkle-tint': '#ded3f7',
+            lavender: '#dacef5',
+            durian: '#eaf3c2',
+            'durian-green': '#bada39',
+            'menu-green': '#b8cd3d',
+            pill: '#f1f5d8',
+            cream: '#fffdec',
+            porcelain: '#fcfffd',
+            line: '#e2d3d9',
+            dusk: '#3a1c27',
+            // Option 2's own screens follow the client's rules: purple leads (buttons), buttercream
+            // grounds balanced with white, green only as a signal, and a warm near-black for text
+            deep: '#2e2229',          // text
+            butter: '#fbf7ec',        // buttercream ground
+            primary: '#5b3f99',       // primary purple: buttons and selected states
+            tint: '#f1ecfa',          // pale purple for small chips
+            signal: '#9bb52f',        // green signal: ticks, online dot, selected underline
+            hairline: '#ebe4d6',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/app-2.css">
 </head>
-<body>
-  <main class="page">
-    <img class="mark" src="favicon.svg" width="72" height="72" alt="">
-    <p class="sub" style="margin-top:20px;font-weight:600">Option 2</p>
-    <h1 class="title" style="margin-top:4px">Coming soon</h1>
-    <p class="sub">This direction is still being designed.</p>
-    <a class="back" href="./">Back to options</a>
-  </main>
+<body class="font-sans antialiased">
+
+  <div class="stage">
+    <div id="device-wrap">
+      <div id="device" class="relative h-[844px] w-[390px] overflow-hidden rounded-[44px] bg-butter text-deep">
+
+        <!-- ============ HOME ============ -->
+        <!-- Home and Library scroll when the phone is shorter than the 844px design; a spacer keeps
+             their content clear of the tab bar -->
+        <section id="screen-home" class="screen no-scrollbar overflow-y-auto overflow-x-hidden bg-butter" data-screen="home" aria-label="Home">
+          <div class="pointer-events-none absolute left-0 top-[843px] h-px w-px" aria-hidden="true"></div>
+          <header class="absolute left-0 top-0 z-20 h-[124px] w-[390px]">
+            <div class="topnav-panel absolute left-0 top-0 h-[114px] w-[390px] rounded-b-[28px] bg-white"></div>
+            <div data-slot="greeting"></div>
+          </header>
+
+          <!-- One long thread behind the boxes; it runs on from week to week -->
+          <div id="home-thread" class="pointer-events-none absolute left-[-780px] top-0 h-[844px] w-[1950px]" aria-hidden="true">
+            <svg width="1950" height="844" viewBox="-780 0 1950 844" fill="none"><path stroke="#8F6FD9" stroke-width="7" stroke-linecap="round"/></svg>
+          </div>
+
+          <div id="home-box" class="box absolute left-[41px] top-[246px] h-[336px] w-[308.7px] touch-pan-y select-none" role="button" tabindex="0" aria-label="Open this week's box"></div>
+
+          <p id="home-hint" class="absolute left-0 top-[600px] w-[390px] text-center text-[14px] font-medium leading-[20px] text-deep/60">Tap the box to open · swipe for other weeks</p>
+
+          <div id="week-picker" class="absolute left-[36px] top-[650px] h-[48px] w-[318px] overflow-hidden" aria-label="Pick a week">
+            <div class="week-selector absolute left-[135px] top-0 size-[48px] rounded-full bg-primary"></div>
+            <div class="week-track absolute left-0 top-0 flex h-[48px]"></div>
+          </div>
+
+          <!-- Shows on any other week; takes you back to this week -->
+          <button id="home-jump" class="tap absolute left-1/2 top-[708px] z-20 flex h-[40px] items-center gap-[6px] whitespace-nowrap rounded-[20px] bg-primary px-[16px] text-[15px] font-semibold text-white shadow-lg" style="visibility:hidden">
+            <img class="home-jump-arrow" src="assets/icons-2/chevron-up.svg" width="18" height="18" alt="" style="filter:brightness(0) invert(1)"> <span>Back to week 25</span>
+          </button>
+        </section>
+
+        <!-- ============ JOURNEY ============ -->
+        <section id="screen-journey" class="screen bg-butter" data-screen="journey" aria-label="Journey">
+          <div id="journey-scroll" class="no-scrollbar absolute inset-0 overflow-y-auto overflow-x-hidden">
+            <!-- The path starts at Early pregnancy: the 320px above it is pulled up out of view -->
+            <div class="journey-path relative mt-[-320px] h-[4906px] w-[390px]">
+              <!-- Cords, behind everything -->
+              <div class="absolute" style="inset:77.58% -7.69% -0.35% -17.31%"><img class="cord-draw absolute block max-w-none" style="inset:0 -0.49% -0.54% -1.23%;width:101.72%;height:100.54%" src="assets/journey/cord-to-first-birthday.svg" alt=""></div>
+              <div class="absolute" style="inset:22.91% -19.23% 24.3% 5.88%"><img class="cord-draw absolute block max-w-none" style="inset:0 -1.36%;width:102.72%;height:100%" src="assets/journey/cord-to-week-2.svg" alt=""></div>
+              <div class="absolute" style="inset:22.02% -7.69% 77.09% 74.87%"><img class="cord-draw absolute block max-w-none" style="left:-1.48%;top:-13.73%;width:105.04%;height:122.66%" src="assets/journey/cord-from-box.svg" alt=""></div>
+              <div class="absolute" style="inset:8.97% 26.35% 77.17% -13.46%"><img class="cord-draw absolute block max-w-none" style="left:-1.77%;top:-0.88%;width:103.54%;height:101.76%" src="assets/journey/cord-so-far.svg" alt=""></div>
+
+              <!-- Early pregnancy (done) -->
+              <div class="j-stack absolute left-[206.6px] top-[475.6px]" style="width:156.8px;height:156.8px" data-stage="0" role="button" tabindex="0" aria-label="Open Early pregnancy"></div>
+              <div class="j-stop absolute left-[20px] top-[516px] flex w-[172px] flex-col gap-[6px] text-right"><p class="text-[24px] font-medium leading-[30px] tracking-[-0.48px]">Early pregnancy</p><p class="text-[16px] leading-[22px]">Weeks 6 to 13</p></div>
+              <span class="j-badge absolute left-[322px] top-[470px] flex size-[32px] items-center justify-center rounded-full border-[3px] border-butter bg-signal"><img src="assets/icons/tick-badge.svg" width="18" height="18" alt="Done"></span>
+
+              <!-- You are here -->
+              <div id="journey-now" class="absolute left-0 top-[790px] h-[1px] w-[1px]"></div>
+              <p class="absolute left-[24px] top-[812px] w-[342px] text-center text-[16px] font-medium leading-[22px]">You are here</p>
+              <p class="absolute left-[12px] top-[838px] w-[366px] text-center text-[32px] font-medium leading-[40px] tracking-[-0.64px]">Growing and planning</p>
+              <p class="absolute left-[24px] top-[884px] w-[342px] text-center text-[18px] leading-[26px]">Weeks 14 to 27</p>
+              <div id="journey-box" class="j-stack absolute left-[41px] top-[920px] h-[230px] w-[308.7px] select-none" data-stage="1" role="button" tabindex="0" aria-label="Open week 25"></div>
+              <button class="tap absolute left-[111px] top-[1174px] flex h-[48px] w-[168px] items-center justify-center rounded-[24px] bg-primary text-[16px] font-medium text-white" data-action="open-week">See week 25</button>
+              <button class="tap absolute left-[115px] top-[1238px] w-[160px] text-center text-[16px] font-medium leading-[22px] underline decoration-signal decoration-2 underline-offset-[5px]" data-action="open-week">2 new updates</button>
+
+              <!-- Ahead -->
+              <div class="j-stack absolute left-[29.6px] top-[1445.6px]" style="width:156.8px;height:156.8px" data-stage="2" role="button" tabindex="0" aria-label="Open Getting ready for birth"></div>
+              <div class="j-stop absolute left-[204px] top-[1486px] flex w-[168px] flex-col gap-[6px]"><p class="text-[24px] font-medium leading-[30px] tracking-[-0.48px]">Getting ready<br>for birth</p><p class="text-[16px] leading-[22px]">Weeks 28 to 36</p></div>
+
+              <div class="j-stack absolute left-[206.6px] top-[1815.6px]" style="width:156.8px;height:156.8px" data-stage="3" role="button" tabindex="0" aria-label="Open Nearly there"></div>
+              <div class="j-stop absolute left-[20px] top-[1871px] flex w-[172px] flex-col gap-[6px] text-right"><p class="text-[24px] font-medium leading-[30px] tracking-[-0.48px]">Nearly there</p><p class="text-[16px] leading-[22px]">Weeks 37 to 42</p></div>
+
+              <p class="j-reveal absolute left-[24px] top-[2134px] w-[342px] text-center text-[32px] font-medium leading-[40px] tracking-[-0.64px]">Baby’s here</p>
+              <p class="j-reveal absolute left-[24px] top-[2178px] w-[342px] text-center text-[18px] leading-[26px]">Birth</p>
+              <div class="j-stack absolute left-[74px] top-[2206.5px]" style="width:242px;height:187px" data-stage="4" role="button" tabindex="0" aria-label="Open Baby’s here"></div>
+
+              <div class="j-stack absolute left-[206.6px] top-[2565.6px]" style="width:156.8px;height:156.8px" data-stage="5" role="button" tabindex="0" aria-label="Open The first 72 hours"></div>
+              <div class="j-stop absolute left-[20px] top-[2606px] flex w-[172px] flex-col gap-[6px] text-right"><p class="text-[24px] font-medium leading-[30px] tracking-[-0.48px]">The first<br>72 hours</p><p class="text-[16px] leading-[22px]">Birth to day 3</p></div>
+
+              <div class="j-stack absolute left-[29.6px] top-[2935.6px]" style="width:156.8px;height:156.8px" data-stage="6" role="button" tabindex="0" aria-label="Open Milk, tears and healing"></div>
+              <div class="j-stop absolute left-[204px] top-[2976px] flex w-[168px] flex-col gap-[6px]"><p class="text-[24px] font-medium leading-[30px] tracking-[-0.48px]">Milk, tears<br>and healing</p><p class="text-[16px] leading-[22px]">Days 4 to 7</p></div>
+
+              <div class="j-stack absolute left-[206.6px] top-[3295.6px]" style="width:156.8px;height:156.8px" data-stage="7" role="button" tabindex="0" aria-label="Open Back to birth weight"></div>
+              <div class="j-stop absolute left-[20px] top-[3336px] flex w-[172px] flex-col gap-[6px] text-right"><p class="text-[24px] font-medium leading-[30px] tracking-[-0.48px]">Back to<br>birth weight</p><p class="text-[16px] leading-[22px]">Days 8 to 13</p></div>
+
+              <div class="j-stack absolute left-[29.6px] top-[3665.6px]" style="width:156.8px;height:156.8px" data-stage="8" role="button" tabindex="0" aria-label="Open Finding your rhythm"></div>
+              <div class="j-stop absolute left-[204px] top-[3706px] flex w-[168px] flex-col gap-[6px]"><p class="text-[24px] font-medium leading-[30px] tracking-[-0.48px]">Finding<br>your rhythm</p><p class="text-[16px] leading-[22px]">Weeks 2 to 6</p></div>
+
+              <div class="j-stack absolute left-[206.6px] top-[4025.6px]" style="width:156.8px;height:156.8px" data-stage="9" role="button" tabindex="0" aria-label="Open Rebuilding your strength"></div>
+              <div class="j-stop absolute left-[20px] top-[4066px] flex w-[172px] flex-col gap-[6px] text-right"><p class="text-[24px] font-medium leading-[30px] tracking-[-0.48px]">Rebuilding<br>your strength</p><p class="text-[16px] leading-[22px]">Week 6 to month 3</p></div>
+
+              <div class="j-stack absolute left-[37.6px] top-[4375.6px]" style="width:156.8px;height:156.8px" data-stage="10" role="button" tabindex="0" aria-label="Open Growing family life"></div>
+              <div class="j-stop absolute left-[204px] top-[4416px] flex w-[168px] flex-col gap-[6px]"><p class="text-[24px] font-medium leading-[30px] tracking-[-0.48px]">Growing<br>family life</p><p class="text-[16px] leading-[22px]">Months 3 to 6</p></div>
+
+              <p class="j-reveal absolute left-[12px] top-[4654px] w-[366px] text-center text-[32px] font-medium leading-[40px] tracking-[-0.64px]">To the first birthday</p>
+              <p class="j-reveal absolute left-[24px] top-[4698px] w-[342px] text-center text-[18px] leading-[26px]">Months 6 to 12</p>
+              <div class="j-stack absolute left-[96px] top-[4731px]" style="width:198px;height:198px" data-stage="11" role="button" tabindex="0" aria-label="Open To the first birthday"></div>
+            </div>
+            <div class="h-[100px]"></div>
+          </div>
+
+          <header class="pointer-events-none absolute left-0 top-0 z-20 h-[114px] w-[390px]">
+            <div class="topnav-panel absolute left-0 top-0 h-[114px] w-[390px] rounded-b-[28px] bg-white"></div>
+            <div class="pointer-events-auto" data-slot="greeting"></div>
+          </header>
+
+          <button id="journey-jump" class="tap absolute left-1/2 top-[126px] z-20 flex h-[40px] items-center whitespace-nowrap gap-[6px] rounded-[20px] bg-primary px-[16px] text-[15px] font-semibold text-white shadow-lg" style="visibility:hidden">
+            <img class="jump-arrow" src="assets/icons-2/chevron-up.svg" width="18" height="18" alt="" style="filter:brightness(0) invert(1)"> Back to week 25
+          </button>
+        </section>
+
+        <!-- ============ BOOKING ============ -->
+        <section id="screen-booking" class="screen bg-butter" data-screen="booking" aria-label="Booking">
+          <div id="booking-scroll" class="no-scrollbar absolute inset-0 overflow-y-auto overflow-x-hidden pb-[100px] pt-[94px]">
+            <div id="booking-mine" class="booking-pane px-[24px] pt-[24px]"></div>
+            <div id="booking-explore" class="booking-pane hidden pt-[12px]">
+              <div class="flex flex-col gap-[4px] pl-[24px]">
+                <div class="flex h-[48px] w-[342px] items-center">
+                  <h2 class="text-[30px] font-semibold leading-[36px] text-deep">Explore offerings</h2>
+                </div>
+                <p class="w-[342px] text-[16px] leading-[22px] text-deep">Here’s what Beloved Bumps offers you: world-class, midwife-led care.</p>
+                <!-- z-40 keeps the open menu above the category tabs and cards below it -->
+                <div class="relative z-40">
+                  <button id="stage-btn" class="tap flex h-[44px] items-center gap-[4px] text-[17px] font-semibold leading-[24px] tracking-[-0.17px] text-deep" aria-haspopup="listbox">
+                    <span id="stage-label">For pregnancy</span>
+                    <span class="stage-chev flex size-[24px] items-center justify-center"><img class="rotate-90" src="assets/icons-2/chevron-stage.svg" width="20" height="20" alt=""></span>
+                  </button>
+                  <div id="stage-menu" class="absolute left-0 top-[44px] z-30 w-[220px] overflow-hidden rounded-[20px] bg-white p-[6px] shadow-xl" style="visibility:hidden" role="listbox"></div>
+                </div>
+                <div id="explore-pills" class="no-scrollbar relative flex w-[366px] gap-[8px] overflow-x-auto pr-[24px]">
+                </div>
+              </div>
+              <div id="explore-cards" class="no-scrollbar snap-row mt-[16px] flex h-[434px] gap-[12px] overflow-x-auto px-[24px]"></div>
+              <div class="mt-[14px] flex justify-center gap-[6px]" id="explore-dots"></div>
+            </div>
+          </div>
+
+          <header id="booking-head" class="absolute left-0 top-0 z-20 h-[94px] w-[390px] overflow-hidden rounded-b-[32px] bg-white">
+            <div id="booking-tabs" class="absolute left-[24px] top-[34px] flex h-[60px] w-[342px]" role="tablist">
+              <button class="booking-tab flex h-full min-w-0 flex-1 flex-col items-center justify-end pb-[23px] text-[17px] leading-[24px] text-deep" data-booking-tab="mine" role="tab">My bookings</button>
+              <button class="booking-tab flex h-full min-w-0 flex-1 flex-col items-center justify-end pb-[23px] text-[17px] leading-[24px] text-deep" data-booking-tab="explore" role="tab">Explore</button>
+              <span class="booking-ink absolute bottom-[10px] left-0 h-[3px] w-[72px] rounded-full bg-signal"></span>
+            </div>
+          </header>
+        </section>
+
+        <!-- ============ LIBRARY (placeholder) ============ -->
+        <section id="screen-library" class="screen no-scrollbar overflow-y-auto overflow-x-hidden bg-white" data-screen="library" aria-label="Library">
+          <div class="pointer-events-none absolute left-0 top-[843px] h-px w-px" aria-hidden="true"></div>
+          <header class="absolute left-0 top-0 z-20 h-[124px] w-[390px]">
+            <div class="topnav-panel absolute left-0 top-0 h-[114px] w-[390px] rounded-b-[28px] bg-white"></div>
+            <div data-slot="greeting"></div>
+          </header>
+          <div class="absolute left-0 top-[190px] flex w-[390px] flex-col items-center gap-[14px] px-[40px] text-center">
+            <img class="lib-art" src="assets/journey/first-birthday.svg" width="198" height="198" alt="">
+            <p class="text-[28px] font-semibold leading-[33px]">Your library is on its way</p>
+            <p class="text-[17px] leading-[24px]">Guides, videos and answers from your midwives, all in one place.</p>
+            <button class="tap mt-[6px] flex h-[48px] items-center rounded-[24px] bg-primary px-[24px] text-[17px] font-semibold text-white" data-action="go" data-to="journey">Back to your journey</button>
+          </div>
+        </section>
+
+        <!-- ============ TAB BAR ============ -->
+        <nav id="tabbar" class="absolute bottom-0 left-0 z-30 flex h-[84px] w-[390px] items-start px-[14px] pt-[8px]" aria-label="Main"></nav>
+
+        <!-- ============ WEEK CARDS (opens from the box) ============ -->
+        <section id="week-view" class="absolute inset-0 z-40 bg-butter" style="visibility:hidden" aria-label="This week" aria-modal="true" role="dialog">
+          <!-- Scrolls on short phones; the help drawer below stays pinned to the bottom -->
+          <div id="week-scroll" class="no-scrollbar absolute inset-0 overflow-y-auto overflow-x-hidden">
+            <h2 id="week-view-title" class="absolute left-[24px] top-[56px] whitespace-nowrap text-[32px] font-semibold leading-[38px] tracking-[-0.48px]">Week 25</h2>
+            <button id="week-close" class="tap absolute left-[322px] top-[54px] flex size-[44px] items-center justify-center rounded-full bg-white" aria-label="Close">
+              <img src="assets/icons-2/x.svg" width="20" height="20" alt="">
+            </button>
+            <div id="week-cards" class="no-scrollbar snap-cards absolute left-0 top-[114px] flex h-[524px] w-[390px] items-center gap-[12px] overflow-x-auto overflow-y-hidden px-[40px]"></div>
+            <div id="week-dots" class="absolute left-0 top-[654px] flex w-[390px] items-center justify-center gap-[8px]"></div>
+            <div class="pointer-events-none absolute left-0 top-[781px] h-px w-px" aria-hidden="true"></div>
+          </div>
+
+          <div id="help-dimmer" class="absolute inset-0 bg-dusk/50" style="visibility:hidden;opacity:0"></div>
+          <div id="help-drawer" class="absolute bottom-[-26px] left-0 flex h-[136px] w-[390px] flex-col items-center gap-[10px] overflow-hidden rounded-t-[32px] bg-white px-[24px] pt-[10px]">
+            <span class="grabber h-[5px] w-[40px] shrink-0 rounded-[2.5px] bg-deep/20"></span>
+            <button id="help-toggle" class="flex h-[52px] w-[342px] shrink-0 items-center justify-between text-left" aria-expanded="false">
+              <span class="text-[22px] font-semibold leading-[28px]">How can we help?</span>
+              <span class="relative flex size-[44px] items-center justify-center rounded-full bg-periwinkle">
+                <img class="help-chev" src="assets/icons-2/chevron-up.svg" width="20" height="20" alt="">
+              </span>
+            </button>
+            <div class="help-rows flex w-[342px] flex-col">
+              <button class="help-row tap flex h-[64px] w-[342px] items-center gap-[14px] text-left" data-action="toast" data-msg="Opening a chat with your care team">
+                <span class="flex size-[44px] shrink-0 items-center justify-center rounded-full bg-tint"><img src="assets/icons-2/hello.svg" width="24" height="24" alt=""></span>
+                <span class="flex-1 text-[17px] font-medium leading-[24px]">Talk to your care team</span>
+                <img src="assets/icons-2/chevron-right.svg" width="20" height="20" alt="">
+              </button>
+              <button class="help-row tap flex h-[64px] w-[342px] items-center gap-[14px] text-left" data-action="toast" data-msg="Meet the midwives and specialists on your team">
+                <span class="flex size-[44px] shrink-0 items-center justify-center rounded-full bg-tint"><img src="assets/icons-2/family.svg" width="24" height="24" alt=""></span>
+                <span class="flex-1 text-[17px] font-medium leading-[24px]">Meet our experts</span>
+                <img src="assets/icons-2/chevron-right.svg" width="20" height="20" alt="">
+              </button>
+              <button class="help-row tap flex h-[64px] w-[342px] items-center gap-[14px] text-left" data-action="go" data-to="library">
+                <span class="flex size-[44px] shrink-0 items-center justify-center rounded-full bg-tint"><img src="assets/icons-2/book-drawer.svg" width="24" height="24" alt=""></span>
+                <span class="flex min-w-0 flex-1 flex-col">
+                  <span class="text-[17px] font-medium leading-[24px]">Visit our resources</span>
+                  <span class="text-[14px] leading-[18px] text-deep/80">Videos, guides and more</span>
+                </span>
+                <img src="assets/icons-2/chevron-right.svg" width="20" height="20" alt="">
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ MESSAGE A MIDWIFE (bottom sheet, opens from the message icon) ============ -->
+        <div id="wa-dimmer" class="absolute inset-0 z-[44] bg-dusk/50" style="visibility:hidden;opacity:0"></div>
+        <section id="wa-sheet" class="no-scrollbar absolute bottom-0 left-0 z-[45] max-h-[92%] w-[390px] overflow-y-auto rounded-t-[32px] bg-white px-[24px] pt-[10px] text-deep" style="visibility:hidden" role="dialog" aria-modal="true" aria-labelledby="wa-title"></section>
+
+        <!-- Status bar sits on top of everything -->
+        <div id="status-bar" class="pointer-events-none absolute left-0 top-0 z-50 flex w-[390px] items-center justify-between px-[30px] pb-[6px] pt-[18px]">
+          <span class="text-[15px] font-semibold text-deep">9:41</span>
+          <span class="h-[11px] w-[24px] rounded-[3px] bg-deep"></span>
+        </div>
+
+        <div id="toast" class="pointer-events-none absolute left-1/2 top-[110px] z-[60] max-w-[330px] rounded-[20px] bg-deep px-[18px] py-[10px] text-center text-[15px] font-medium leading-[20px] text-white shadow-xl" style="visibility:hidden" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/components-2.js"></script>
+  <script src="js/app-2.js"></script>
 </body>
 </html>

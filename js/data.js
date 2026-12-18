@@ -97,3 +97,24 @@ BB.exploreCategories = [
 ];
 
 BB.stages = ['For pregnancy', 'After birth'];
+
+/* Option 2's Journey: each stage is a small stack of its own cards that fans out as it scrolls in, and
+   tapping it opens all of that stage's cards. "You are here" (size 'lg') shows three cards in its
+   stack; every other stage shows two. The stack shows `show` when given, otherwise the first cards.
+   `cards` lists which week cards the stage opens, by their order in BB.weekCards (js/components.js):
+   0 Parents often ask · 1 Baby's movements · 2 Sleep · 3 Course to book · 4 Check in ·
+   5 Anything bothering you · 6 Hospital bag · 7 Course booked · 8 Midwife home visit */
+BB.journey2 = [
+  { name: 'Early pregnancy', cards: [4, 0, 5] },
+  { name: 'Growing and planning', size: 'lg', cards: [0, 1, 2, 3, 4, 5, 6, 7, 8], show: [0, 3, 2] },
+  { name: 'Getting ready for birth', cards: [3, 6, 7, 1] },
+  { name: 'Nearly there', cards: [6, 1, 0, 4] },
+  { name: 'Baby’s here', size: 'md', cards: [8, 4, 5] },
+  { name: 'The first 72 hours', cards: [4, 8, 0] },
+  { name: 'Milk, tears and healing', cards: [5, 4, 8] },
+  { name: 'Back to birth weight', cards: [8, 0, 4] },
+  { name: 'Finding your rhythm', cards: [2, 4, 5] },
+  { name: 'Rebuilding your strength', cards: [5, 2, 4] },
+  { name: 'Growing family life', cards: [0, 4, 2] },
+  { name: 'To the first birthday', size: 'md', cards: [4, 5, 0] },
+];
