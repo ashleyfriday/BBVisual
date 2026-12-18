@@ -11,21 +11,24 @@ window.BB = window.BB || {};
   BB.greeting = function (helloIcon) {
     return `
       <div class="absolute left-[24px] top-[54px] flex h-[44px] w-[342px] items-center gap-[8px]">
-        <button class="tap flex size-[44px] shrink-0 items-center justify-center rounded-full bg-durian" data-action="toast" data-msg="Your profile is on its way" aria-label="Your profile">
-          <img src="${A}icons/person.svg" width="24" height="24" alt="">
-        </button>
+        <!-- Profile picture: a circle cropped to the face in the mum-to-be photo -->
+        <button class="tap size-[44px] shrink-0 overflow-hidden rounded-full border-2 border-durian-green bg-durian" data-action="toast" data-msg="Your profile is on its way" aria-label="Your profile"
+          style="background-image:url('${A}photos/mum-to-be.jpg');background-size:158px 173px;background-position:-40px -22px"></button>
         <div class="flex min-w-0 flex-1 flex-col justify-center pl-[4px]">
           <p class="text-[18px] font-semibold leading-[23px] text-wine">Hi ${BB.user.name}</p>
           <p class="text-[15px] font-medium leading-[20px] text-plum">Week ${BB.user.week}</p>
         </div>
-        <button class="tap relative flex size-[44px] shrink-0 items-center justify-center rounded-full" data-action="whatsapp" aria-label="Message a midwife, midwives available now">
+        <!-- The two icons sit ~14px apart; the group is pulled right so the bell lines up with the 24px margin -->
+        <div class="-mr-[7px] flex shrink-0 items-center">
+        <button class="tap relative flex size-[40px] shrink-0 items-center justify-center rounded-full" data-action="whatsapp" aria-label="Message a midwife, midwives available now">
           <img src="${A}icons/hello.svg" width="26" height="26" alt="">
-          <span class="online-dot absolute right-[7px] top-[7px] size-[11px] rounded-full border-2 border-cream bg-[#5b9e2d]" aria-hidden="true"></span>
+          <span class="online-dot absolute right-[5px] top-[5px] size-[11px] rounded-full border-2 border-cream bg-[#5b9e2d]" aria-hidden="true"></span>
         </button>
-        <button class="tap bell relative flex size-[44px] shrink-0 items-center justify-center rounded-full" data-action="toast" data-msg="You have ${BB.user.notifications} new notifications" aria-label="Notifications, ${BB.user.notifications} new">
+        <button class="tap bell relative flex size-[40px] shrink-0 items-center justify-center rounded-full" data-action="toast" data-msg="You have ${BB.user.notifications} new notifications" aria-label="Notifications, ${BB.user.notifications} new">
           <img src="${A}icons/bell.svg" width="26" height="26" alt="">
-          <span class="absolute left-[23px] top-[3px] flex h-[19px] min-w-[19px] items-center justify-center rounded-full border-2 border-cream bg-wine px-[4px] text-[11px] font-semibold leading-none text-cream" aria-hidden="true">${BB.user.notifications}</span>
+          <span class="absolute left-[21px] top-[1px] flex h-[19px] min-w-[19px] items-center justify-center rounded-full border-2 border-cream bg-wine px-[4px] text-[11px] font-semibold leading-none text-cream" aria-hidden="true">${BB.user.notifications}</span>
         </button>
+        </div>
       </div>`;
   };
 
@@ -287,7 +290,7 @@ window.BB = window.BB || {};
       <p class="wa-in mt-[20px] text-[15px] font-semibold leading-[20px]">Good things to ask about</p>
       <!-- One row of pills, scrolled sideways, running edge to edge of the sheet -->
       <div class="wa-in no-scrollbar -mx-[24px] mt-[10px] flex gap-[8px] overflow-x-auto px-[24px]">
-        ${w.topics.map((t) => `<span class="shrink-0 whitespace-nowrap rounded-[18px] bg-periwinkle-tint px-[14px] py-[7px] text-[15px] font-medium leading-[20px]">${t}</span>`).join('')}
+        ${w.topics.map((t) => `<span class="shrink-0 whitespace-nowrap rounded-[18px] bg-durian px-[14px] py-[7px] text-[15px] font-medium leading-[20px]">${t}</span>`).join('')}
       </div>
 
       <div class="wa-in mt-[20px] rounded-[20px] bg-pill p-[16px]">
@@ -298,7 +301,7 @@ window.BB = window.BB || {};
 
       <!-- Pinned to the bottom of the sheet, so it stays in view when the sheet scrolls on short phones -->
       <div class="wa-in sticky bottom-0 -mx-[24px] mt-[12px] flex flex-col items-center gap-[6px] bg-cream px-[24px] pb-[20px] pt-[12px]">
-        ${btn('Message us on WhatsApp', 'w-full bg-[#25D366] text-ink', 'id="wa-go"')}
+        ${btn(`<img src="${A}icons/whatsapp.svg" width="22" height="22" alt="" class="mr-[8px]">Message us on WhatsApp`, 'w-full bg-periwinkle text-ink', 'id="wa-go"')}
         <button class="tap flex h-[44px] items-center text-[17px] font-medium leading-[24px] text-wine underline" id="wa-close">Not now</button>
       </div>`;
   };
