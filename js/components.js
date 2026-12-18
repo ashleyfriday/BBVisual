@@ -12,8 +12,8 @@ window.BB = window.BB || {};
     return `
       <div class="absolute left-[24px] top-[54px] flex h-[44px] w-[342px] items-center gap-[8px]">
         <!-- Profile picture: a circle cropped to the face in the mum-to-be photo -->
-        <button class="tap size-[44px] shrink-0 overflow-hidden rounded-full border-2 border-durian-green bg-durian" data-action="toast" data-msg="Your profile is on its way" aria-label="Your profile"
-          style="background-image:url('${A}photos/mum-to-be.jpg');background-size:158px 173px;background-position:-40px -22px"></button>
+        <a class="tap size-[44px] shrink-0 overflow-hidden rounded-full border-2 border-durian-green bg-durian" href="index.html" aria-label="Back to all options"
+          style="background-image:url('${A}photos/mum-to-be.jpg');background-size:158px 173px;background-position:-40px -22px"></a>
         <div class="flex min-w-0 flex-1 flex-col justify-center pl-[4px]">
           <p class="text-[18px] font-semibold leading-[23px] text-wine">Hi ${BB.user.name}</p>
           <p class="text-[15px] font-medium leading-[20px] text-plum">Week ${BB.user.week}</p>
