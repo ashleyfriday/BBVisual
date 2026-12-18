@@ -1,7 +1,25 @@
-<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-<!-- Beloved Bumps mark: the cord-and-heart "hello" icon, in wine on a light green circle -->
-<circle cx="32" cy="32" r="32" fill="#BADA39"/>
-<g transform="translate(9.5 10) scale(1.85)">
-<path d="M6.66667 20.8333C7.66667 19.5 8 18.3333 7.5 17.1667C4.33333 16.1667 3 13.8333 3 10.1667C3 5.33333 6.33333 3.16667 12 3.16667C17.6667 3.16667 21 5.33333 21 10.1667C21 15 17.6667 17.1667 11.6667 17.1667M11.2832 13.0988C9.59987 11.6655 8.2832 10.4655 8.2832 8.66545C8.2832 6.49879 10.6832 6.49879 11.9999 7.69879C13.3165 6.49879 15.8332 6.49879 15.8332 8.66545C15.8332 10.9321 12.3665 11.8988 12.3665 13.9321" stroke="#6E253F" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<svg width="220" height="220" viewBox="0 0 220.2 220.2" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<!-- Beloved Bumps icon, from the Figma file "Internal - BB -> Visual Design" (node 355:25652) -->
+<rect width="220.2" height="220.2" rx="60" fill="#A284E6"/>
+<g filter="url(#inner)">
+<use xlink:href="#cord" stroke="#B8CD3D"/>
+<use xlink:href="#cord" stroke="url(#sheen)" stroke-opacity="0.12"/>
 </g>
+<defs>
+<filter id="inner" x="55.2" y="34.0004" width="119.85" height="143.311" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="-1.2"/>
+<feGaussianBlur stdDeviation="0.6"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow"/>
+</filter>
+<linearGradient id="sheen" x1="115.125" y1="43" x2="115.125" y2="169.511" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<path id="cord" d="M63 169.511C63 169.511 63 106.168 63 83.59C63 61.0117 81.2801 42.0071 110.42 43.0402C139.559 44.0734 145.911 58.6051 149.174 65.8239C152.438 73.0426 156.157 97.8238 149.174 112.256C142.191 126.689 126.747 132.144 114.982 130.314C103.218 128.484 92.9838 117.841 95.1594 103.855C97.3349 89.8679 110.344 83.59 122.25 83.59C140.344 83.59 167.25 100.85 167.25 133.136C167.25 158.636 145.695 169.511 124.989 169.511C104.284 169.511 63 169.511 63 169.511Z" stroke-width="15.6"/>
+</defs>
 </svg>
