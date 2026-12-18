@@ -3,7 +3,16 @@
 
 window.BB = window.BB || {};
 
-BB.user = { name: 'Priya', week: 25, todayWeek: 26 };
+BB.user = { name: 'Priya', week: 25, todayWeek: 26, notifications: 3 };
+
+/* Messaging a midwife on WhatsApp. Hours are the prototype's placeholders.
+   Put the real number here (country code, digits only, e.g. '6591234567') to open WhatsApp for real. */
+BB.whatsapp = {
+  number: '',
+  hours: [['Monday to Friday', '9 am to 6 pm'], ['Saturday', '9 am to 1 pm']],
+  replyTime: 'We usually reply within 2 hours.',
+  topics: ['Aches, pains and symptoms', 'Feeding and sleep', 'How you’re feeling', 'Your bookings'],
+};
 
 /* Weeks the home picker can show. Only the current week's box opens. */
 BB.weeks = { min: 4, max: 40 };

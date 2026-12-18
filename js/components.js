@@ -18,11 +18,13 @@ window.BB = window.BB || {};
           <p class="text-[18px] font-semibold leading-[23px] text-wine">Hi ${BB.user.name}</p>
           <p class="text-[15px] font-medium leading-[20px] text-plum">Week ${BB.user.week}</p>
         </div>
-        <button class="tap flex size-[44px] shrink-0 items-center justify-center rounded-full bg-periwinkle" data-action="toast" data-msg="Opening a chat with your midwife" aria-label="Message a midwife">
-          <img src="${A}icons/${helloIcon || 'hello-nav.svg'}" width="25" height="25" alt="">
+        <button class="tap relative flex size-[44px] shrink-0 items-center justify-center rounded-full" data-action="whatsapp" aria-label="Message a midwife, midwives available now">
+          <img src="${A}icons/hello.svg" width="26" height="26" alt="">
+          <span class="online-dot absolute right-[7px] top-[7px] size-[11px] rounded-full border-2 border-cream bg-[#5b9e2d]" aria-hidden="true"></span>
         </button>
-        <button class="tap bell size-[44px] shrink-0" data-action="toast" data-msg="You have 1 new notification" aria-label="Notifications">
-          <img src="${A}icons/notifications.svg" width="44" height="44" alt="">
+        <button class="tap bell relative flex size-[44px] shrink-0 items-center justify-center rounded-full" data-action="toast" data-msg="You have ${BB.user.notifications} new notifications" aria-label="Notifications, ${BB.user.notifications} new">
+          <img src="${A}icons/bell.svg" width="26" height="26" alt="">
+          <span class="absolute left-[23px] top-[3px] flex h-[19px] min-w-[19px] items-center justify-center rounded-full border-2 border-cream bg-wine px-[4px] text-[11px] font-semibold leading-none text-cream" aria-hidden="true">${BB.user.notifications}</span>
         </button>
       </div>`;
   };
@@ -208,7 +210,7 @@ window.BB = window.BB || {};
         <div class="absolute left-[24px] top-[163px] flex w-[270px] flex-wrap content-start gap-[8px]">
           ${chip('Back ache', true)}${chip('Tired')}${chip('Heartburn')}${chip('Leg cramps')}${chip('Poor sleep', true)}${chip('None')}${chip('Something else')}
         </div>
-        <button class="tap absolute left-[24px] top-[416px] w-[262px] text-center text-[15px] font-medium leading-[21px] text-wine underline" data-action="toast" data-msg="Opening a chat with your midwife">Worried? Message a midwife</button>
+        <button class="tap absolute left-[24px] top-[416px] w-[262px] text-center text-[15px] font-medium leading-[21px] text-wine underline" data-action="whatsapp">Worried? Message a midwife</button>
         <div class="absolute left-[24px] top-[452px] w-[262px]">${btn('Save', 'w-full bg-periwinkle text-ink', 'data-action="toast" data-msg="Saved. Thanks for telling us."')}</div>
       </article>`;
     },
@@ -264,6 +266,48 @@ window.BB = window.BB || {};
         </div>
       </article>`,
   ];
+
+  /* ---------- Message a midwife (bottom sheet) ---------- */
+
+  BB.whatsappSheet = function () {
+    const w = BB.whatsapp;
+    return `
+      <div class="flex justify-center"><span class="h-[5px] w-[40px] rounded-[2.5px] bg-wine/30"></span></div>
+      <div class="wa-in mt-[18px] flex items-center gap-[14px]">
+        <img class="shrink-0" src="${A}photos/midwives.png" width="72" height="72" alt="Two of our midwives">
+        <div class="flex flex-col gap-[4px]">
+          <span class="flex items-center gap-[6px] text-[14px] font-semibold leading-[18px] text-[#3f7a1c]">
+            <span class="size-[9px] rounded-full bg-[#5b9e2d]"></span>Midwives available now
+          </span>
+          <h2 id="wa-title" class="text-[26px] font-semibold leading-[30px] tracking-[-0.3px]">Message a midwife</h2>
+        </div>
+      </div>
+      <p class="wa-in mt-[12px] text-[17px] leading-[24px]">Chat with our midwives on WhatsApp about anything on your mind, big or small.</p>
+
+      <div class="wa-in mt-[20px] rounded-[20px] bg-durian p-[16px]">
+        <p class="text-[15px] font-semibold leading-[20px]">When we’re online</p>
+        <div class="mt-[8px] flex flex-col gap-[4px]">
+          ${w.hours.map(([d, t]) => `<div class="flex justify-between text-[15px] leading-[21px]"><span>${d}</span><span class="font-semibold">${t}</span></div>`).join('')}
+        </div>
+        <p class="mt-[8px] text-[14px] leading-[19px]">${w.replyTime}</p>
+      </div>
+
+      <p class="wa-in mt-[20px] text-[15px] font-semibold leading-[20px]">Good things to ask about</p>
+      <div class="wa-in mt-[10px] flex flex-wrap gap-[8px]">
+        ${w.topics.map((t) => `<span class="rounded-[18px] bg-periwinkle-tint px-[14px] py-[7px] text-[15px] font-medium leading-[20px]">${t}</span>`).join('')}
+      </div>
+
+      <div class="wa-in mt-[20px] rounded-[20px] bg-wine p-[16px] text-cream">
+        <p class="text-[15px] font-semibold leading-[20px]">Something urgent?</p>
+        <p class="mt-[4px] text-[15px] leading-[21px]">For bleeding, fewer baby movements or severe pain, don’t wait for a reply. Call your hospital straight away.</p>
+      </div>
+
+      <!-- Pinned to the bottom of the sheet, so it stays in view when the sheet scrolls on short phones -->
+      <div class="wa-in sticky bottom-0 -mx-[24px] mt-[12px] flex flex-col items-center gap-[6px] bg-cream px-[24px] pb-[20px] pt-[12px]">
+        ${btn('Message us on WhatsApp', 'w-full bg-periwinkle text-ink', 'id="wa-go"')}
+        <button class="tap flex h-[44px] items-center text-[17px] font-medium leading-[24px] text-wine underline" id="wa-close">Not now</button>
+      </div>`;
+  };
 
   /* ---------- Bookings ---------- */
 

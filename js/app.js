@@ -76,6 +76,7 @@
     $('#home-box').innerHTML = BB.homeBox();
     $('#journey-box').innerHTML = BB.parcel();
     $('#home-thread path').setAttribute('d', threadPath());
+    $('#wa-sheet').innerHTML = BB.whatsappSheet();
 
     // Week picker
     const track = $('.week-track');
@@ -671,6 +672,40 @@
     document.addEventListener('click', () => open && setMenu(false));
   }
 
+  /* ================= Message a midwife (WhatsApp sheet) ================= */
+
+  const waSheet = $('#wa-sheet');
+  let waOpen = false, waReturnFocus = null;
+
+  function setWhatsApp(open) {
+    if (open === waOpen) return;
+    waOpen = open;
+    if (open) {
+      waReturnFocus = document.activeElement;
+      waSheet.scrollTop = 0;
+      gsap.to('#wa-dimmer', { autoAlpha: 1, duration: 0.3 });
+      gsap.fromTo(waSheet, { autoAlpha: 1, yPercent: 100 }, { yPercent: 0, duration: 0.55, ease: 'power3.out' });
+      gsap.fromTo($$('.wa-in', waSheet), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.05, delay: 0.15, ease: 'power3.out' });
+      $('#wa-close').focus({ preventScroll: true });
+    } else {
+      gsap.to('#wa-dimmer', { autoAlpha: 0, duration: 0.3 });
+      gsap.to(waSheet, { yPercent: 100, duration: 0.4, ease: 'power3.in', onComplete: () => gsap.set(waSheet, { autoAlpha: 0 }) });
+      if (waReturnFocus) waReturnFocus.focus({ preventScroll: true });
+    }
+  }
+
+  function bindWhatsApp() {
+    $('#wa-dimmer').addEventListener('click', () => setWhatsApp(false));
+    $('#wa-close').addEventListener('click', () => setWhatsApp(false));
+    $('#wa-go').addEventListener('click', () => {
+      const n = BB.whatsapp.number;
+      if (n) window.open(`https://wa.me/${n}`, '_blank', 'noopener');
+      else toast('Opening WhatsApp… (add the midwives’ number to switch this on)');
+      setWhatsApp(false);
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && waOpen) { e.stopImmediatePropagation(); setWhatsApp(false); } }, true);
+  }
+
   /* ================= Actions ================= */
 
   function goExplore(cat) {
@@ -693,6 +728,7 @@
       if (!a) return;
       const act = a.dataset.action;
       if (act === 'toast') toast(a.dataset.msg);
+      if (act === 'whatsapp') setWhatsApp(true);
       if (act === 'open-week') openWeek($('#journey-box'));
       if (act === 'go-explore') goExplore(a.dataset.cat);
       if (act === 'booking-tab') setBookingTab(a.dataset.tab);
@@ -757,6 +793,7 @@
     bindWeekView();
     bindBooking();
     bindActions();
+    bindWhatsApp();
     bindDemo();
 
     $('#screen-home').classList.add('is-active');
