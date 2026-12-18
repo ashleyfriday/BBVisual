@@ -74,7 +74,7 @@
     $$('[data-slot="greeting"]').forEach((slot) => { slot.innerHTML = BB.greeting(slot.dataset.hello); });
     $('#tabbar').innerHTML = BB.tabBar();
     $('#home-box').innerHTML = BB.homeBox();
-    fillStacks();
+    $('#journey-box').innerHTML = BB.journeyBox();
     $('#home-thread path').setAttribute('d', threadPath());
     $('#wa-sheet').innerHTML = BB.whatsappSheet();
 
@@ -98,17 +98,16 @@
   }
 
   /* The home thread runs behind the boxes, one repeat per week (390px); c is each box's centre (195 on
-     screen, then a week's width either side). It starts exactly where the box cord ends on the right
-     (c + 118.97, 520.68, heading up at -0.29), dips between boxes, and meets the next box cord's start
-     (c + 273.77, 535.80, heading down at 0.123), so the two read as one thread. */
+     screen, then a week's width either side). It leaves exactly where the box cord meets the box's right
+     edge (c + 100, heading up at -0.237), makes one soft arch, and meets the next box cord at its left
+     edge (c + 291, heading down at 0.101), so the two read as one line. */
   function threadPath() {
-    const R = (c) => [c + 118.97, 520.68];
-    const L = (c) => [c + 273.77, 535.80];
+    const R = (c) => [c + 100, 519.08];
+    const L = (c) => [c + 291, 527.37];
     const seg = (c) => {
       const [rx, ry] = R(c), [lx, ly] = L(c), [nx, ny] = R(c + 390);
-      return `C ${rx + 40} ${ry - 11.6} ${c + 165} 548 ${c + 195} 548 ` +   // out of the box cord, down into the dip
-        `C ${c + 225} 548 ${lx - 40} ${ly - 4.9} ${lx} ${ly} ` +             // up into the next box cord
-        `C ${lx + 60} ${ly + 7.4} ${nx - 60} ${ny + 17.4} ${nx} ${ny} `;     // hidden behind that box
+      return `C ${rx + 60} ${ry - 14.2} ${lx - 60} ${ly - 6.1} ${lx} ${ly} ` + // the arch between two boxes
+        `C ${lx + 60} ${ly + 6.1} ${nx - 60} ${ny + 14.2} ${nx} ${ny} `;       // hidden behind the box
     };
     let d = `M ${R(-975).join(' ')} `;
     for (let c = -975; c < 1170; c += 390) d += seg(c);
@@ -152,7 +151,7 @@
 
   /* ================= The box ================= */
 
-  // The Journey's "You are here" photo opens the week like a box but has no objects inside it
+  // The Journey's photos open their stage the way a box does, but have no objects inside them
   const innerOf = (box) => $('.box-inner', box) || box;
   const rises = (box) => $$('.box-contents .obj', innerOf(box)).filter((o) => o.dataset.on !== '0').map((o) => $('.obj-rise', o));
   const maskRise = (box) => $('[data-obj="mask"] .obj-rise', innerOf(box));
@@ -163,7 +162,7 @@
     $$('.obj', innerOf(box)).forEach((o) => {
       const on = items.includes(o.dataset.obj);
       o.dataset.on = on ? '1' : '0';
-      gsap.set(o, { autoAlpha: on ? 1 : 0 });
+      o.style.display = on ? '' : 'none'; // the others close up, as in the design
     });
     const title = $('.week-title', box);
     if (title) {
@@ -351,39 +350,8 @@
 
   /* ================= Journey ================= */
 
-  const JOURNEY_NOW = 274; // scroll position that opens on "You are here"
+  const JOURNEY_NOW = 295; // scroll position that opens on "You are here"
   let journeyObserver;
-
-  /* Each stage is a small stack of its own cards (three for "You are here", two elsewhere). Gathered,
-     they sit almost square on each other; fanned, they spread like a hand to show what the stage holds. */
-  // How far each card moves out from the middle when fanned. Two cards split either side of the
-  // middle; three put one in the middle and one either side.
-  const FAN = { sm: 36, md: 42, lg: 84 };
-  const spreadOf = (el) => FAN[BB.journey2[+el.dataset.stage].size || 'sm'];
-  const LAYOUT = {
-    2: { x: [-1, 1], y: [4, -4], rot: [-8, 7], rest: [-4, 3] },
-    3: { x: [-1, 0, 1], y: [8, -6, 10], rot: [-12, -1, 10], rest: [-5, 0, 4] },
-  };
-  const fanned = (i, spread, n = 3) => { const L = LAYOUT[n]; return { x: L.x[i] * spread, y: L.y[i], rotation: L.rot[i], scale: 1 }; };
-  const gathered = (i, n = 3) => ({ x: 0, y: 0, rotation: LAYOUT[n].rest[i], scale: 0.92 });
-
-  function fillStacks() {
-    $$('.j-stack').forEach((el) => {
-      el.innerHTML = BB.journeyStack(BB.journey2[+el.dataset.stage]);
-      const cards = $$('.j-card', el);
-      cards.forEach((c, i) => gsap.set(c, gathered(i, cards.length)));
-    });
-  }
-
-  function fanStack(el, open, opts = {}) {
-    const spread = (opts.wider || 1) * spreadOf(el);
-    const cards = $$('.j-card', el);
-    cards.forEach((c, i) => gsap.to(c, {
-      ...(open ? fanned(i, spread, cards.length) : gathered(i, cards.length)),
-      ...(opts.lift ? { y: '-=6' } : {}),
-      duration: opts.duration || 1.1, delay: (opts.delay || 0) + i * 0.06, ease: 'expo.out',
-    }));
-  }
 
   function enterJourney() {
     const sc = $('#journey-scroll');
@@ -391,9 +359,9 @@
     updateJump();
     if (!journeyObserver) {
       const words = $$('.j-stop, .j-reveal, .j-badge, .cord-draw');
-      const stacks = $$('.j-stack');
+      const pictures = $$('.j-photo, #journey-box');
       gsap.set(words, { opacity: 0 });
-      gsap.set(stacks, { opacity: 0, y: 24 });
+      gsap.set(pictures, { opacity: 0, y: 24 });
       journeyObserver = new IntersectionObserver((entries) => {
         entries.forEach((en) => {
           if (!en.isIntersecting) return;
@@ -401,15 +369,12 @@
           journeyObserver.unobserve(el);
           if (el.classList.contains('cord-draw')) return gsap.to(el, { opacity: 1, duration: 1.1, ease: 'power2.out' });
           if (el.classList.contains('j-badge')) return gsap.fromTo(el, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, delay: 0.5, ease: 'expo.out' });
-          if (el.classList.contains('j-stack')) {
-            // The stack arrives gathered, then fans out to show what's inside
-            gsap.to(el, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' });
-            return fanStack(el, true, { delay: 0.25, duration: 1.2 });
-          }
+          if (el.id === 'journey-box') bounceObjects(el);
+          if (pictures.includes(el)) return gsap.to(el, { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out' });
           gsap.fromTo(el, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out' });
         });
       }, { root: sc, threshold: 0.2 });
-      [...words, ...stacks].forEach((el) => journeyObserver.observe(el));
+      [...words, ...pictures].forEach((el) => journeyObserver.observe(el));
     }
   }
 
@@ -429,13 +394,10 @@
     const sc = $('#journey-scroll');
     sc.addEventListener('scroll', updateJump, { passive: true });
     jumpBtn.addEventListener('click', () => sc.scrollTo({ top: JOURNEY_NOW, behavior: 'smooth' }));
-    // Tapping a stack opens that stage's cards, the same way the box opens the week
-    $$('.j-stack').forEach((el) => {
+    // Tapping a photo opens that stage's cards, the same way the box opens the week
+    $$('.j-photo, #journey-box').forEach((el) => {
       el.addEventListener('click', () => openWeek(el));
       el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openWeek(el); } });
-      // With a mouse, the fan opens a little wider on hover as an invitation
-      el.addEventListener('mouseenter', () => fanStack(el, true, { wider: 1.15, lift: true, duration: 0.6 }));
-      el.addEventListener('mouseleave', () => fanStack(el, true, { duration: 0.7 }));
     });
   }
 
@@ -457,7 +419,7 @@
     $$('#week-dots .dot').forEach((d, i) => d.classList.toggle('is-on', i === active));
   }
 
-  /* What the cards view shows: a Journey stack opens its stage's cards under the stage's name;
+  /* What the cards view shows: a Journey photo opens its stage's cards under the stage's name;
      the Home box and "You are here" open the whole week. */
   function fillWeekView(fromBox) {
     const i = fromBox.dataset.stage;
@@ -792,6 +754,7 @@
     renderShell();
 
     applyWeek($('#home-box'), state.week);
+    applyWeek($('#journey-box'), BB.user.week);
     updatePicker(false);
     gsap.set(jumpBtn, { autoAlpha: 0, y: -10 });
     gsap.set('#stage-menu', { autoAlpha: 0 });

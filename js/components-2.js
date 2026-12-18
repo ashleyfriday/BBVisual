@@ -50,64 +50,48 @@
       </div>`;
   };
 
-  /* ---------- Home: a calmer box, pillow and phone only ---------- */
+  /* ---------- The week box (Figma: "Quiet box"), on Home and at "You are here" on the Journey ---------- */
 
-  function boxObject(name, left, top, w, h, src, iw, ih, rot) {
+  const boxArt = (name, w, h, at) => `<img class="absolute block max-w-none" src="${A}box-2/${name}.svg" width="${w}" height="${h}" alt="" draggable="false" style="${at || 'left:0;top:0'}">`;
+
+  function boxObject(name, w, h, art) {
     return `
-      <div class="obj absolute" data-obj="${name}" style="left:${px(left)};top:${px(top)};width:${px(w)};height:${px(h)}">
-        <div class="obj-rise size-full"><div class="obj-float flex size-full items-center justify-center">
-          <img src="${A}objects/${src}" width="${iw}" height="${ih}" alt="" style="transform:rotate(${rot}deg);max-width:none" draggable="false">
-        </div></div>
-      </div>`;
+            <div class="obj relative shrink-0" data-obj="${name}" style="width:${px(w)};height:${px(h)}">
+              <div class="obj-rise size-full overflow-hidden">${art}</div>
+            </div>`;
   }
 
-  BB.boxObjects = function (week) {
-    if (week === BB.user.week) return ['pillow', 'phone'];
-    return [['pillow', 'phone'], ['phone'], ['pillow']][week % 3];
+  /* `cord` is 'home' (thin, meets the thread) or 'journey' (12px, meets the Journey's cords).
+     The objects stand side by side in the box; switching one off closes the gap. */
+  BB.quietBox = function (cord) {
+    return `
+        ${boxArt('shadow', 236, 12, 'left:36.5px;top:307px')}
+        ${boxArt('back', 199, 26, 'left:55px;top:190px')}
+        <div class="box-contents absolute inset-0">
+          <div class="absolute flex items-end justify-center gap-[4px]" style="left:55px;top:136px;width:199px;height:86px">
+            ${boxObject('pillow', 87, 65, boxArt('pillow', 87, 65))}
+            ${boxObject('journal', 56, 86, boxArt('journal', 56, 86))}
+            ${boxObject('phone', 35, 72, boxArt('phone', 35, 80))}
+          </div>
+        </div>
+        ${boxArt('front', 207, 104, 'left:51px;top:208px')}
+        ${boxArt('cord-' + cord, 199, 91, 'left:55px;top:221px')}
+        <div class="obj absolute" data-obj="mask" style="left:61.89px;top:200.94px;width:56.22px;height:39.05px">
+          <div class="obj-rise size-full">${boxArt('mask', 56.2173, 39.0534)}</div>
+        </div>`;
   };
 
   BB.homeBox = function () {
     return `
-      <div class="box-inner absolute inset-0">
-        <img class="box-shadow absolute inset-0" src="${A}box-2/home-shadow.svg" width="308.7" height="336" alt="" draggable="false">
-        <img class="absolute inset-0" src="${A}box-2/home-back.svg" width="308.7" height="336" alt="" draggable="false">
-        <div class="box-contents absolute inset-0">
-          ${boxObject('pillow', 43.81, 137.37, 99.324, 77.608, 'pillow.svg', 90.384, 64.26, -9)}
-          ${boxObject('phone', 197.74, 136.23, 48.943, 77.561, 'phone.svg', 36.96, 72.24, 10)}
-        </div>
-        <div class="box-front absolute inset-0">
-          <img class="absolute" style="left:55.01px;top:200.76px" src="${A}box-2/home-front.svg" width="199.08" height="110.46" alt="" draggable="false">
-          <!-- Not masked to the front face: the cord runs off both sides and joins the thread behind the box -->
-          <div class="absolute" style="left:37.785px;top:241.92px;width:235.23px;height:53.29px">
-            <img class="absolute" style="left:-0.729px;top:-5.883px;max-width:none" src="${A}box-2/home-cord.svg" width="237.561" height="65.0432" alt="" draggable="false">
-          </div>
-          <img class="absolute" style="left:41.6px;top:200.34px;max-width:none" src="${A}box-2/home-cord-band.svg" width="225.96" height="31.08" alt="" draggable="false">
-        </div>
-      </div>
-      <div class="box-title pointer-events-none absolute flex flex-col items-center gap-[4px] whitespace-nowrap text-deep" style="left:56.99px;top:0;width:193.94px">
+      <div class="box-inner absolute inset-0">${BB.quietBox('home')}</div>
+      <div class="box-title pointer-events-none absolute flex flex-col items-center gap-[4px] whitespace-nowrap text-deep" style="left:57.35px;top:0;width:194px">
         <p class="week-title text-[48px] font-medium leading-[56px] tracking-[-0.96px]">Week ${BB.user.week}</p>
         <p class="week-sub text-[18px] leading-[26px]">${BB.boxSubtitle(BB.user.week)}</p>
       </div>`;
   };
 
-  /* ---------- Journey: a stack of photo cards per stage, fanned out as it scrolls in ---------- */
-
-  /* Each stack shows small versions of the stage's own cards (the week cards from Option 1), at the
-     cards' own 310 × 524 proportions. "You are here" shows three; every other stage shows two.
-     The minis are pictures of the cards: not focusable and not tappable on their own. */
-  BB.stackWidths = { sm: 82, md: 94, lg: 116 };
-  const CARD_W = 310, CARD_H = 524;
-
-  BB.journeyStack = function (stage) {
-    const w = BB.stackWidths[stage.size || 'sm'];
-    const s = w / CARD_W, h = Math.round(CARD_H * s);
-    const shown = (stage.show || stage.cards).slice(0, stage.size === 'lg' ? 3 : 2);
-    return shown.map((n, i) => `
-      <div class="j-card absolute left-1/2 top-1/2 overflow-hidden rounded-[12px] border-[3px] border-white bg-white" inert aria-hidden="true"
-        style="width:${px(w + 6)};height:${px(h + 6)};margin:${px(-(h + 6) / 2)} 0 0 ${px(-(w + 6) / 2)};z-index:${i + 1}">
-        <div class="pointer-events-none" style="width:${px(CARD_W)};height:${px(CARD_H)};transform:scale(${s});transform-origin:0 0">${BB.weekCards[n]()}</div>
-      </div>`).join('');
-  };
+  /* The same box on the Journey. Its button covers only the drawn part, so the art is pulled up 106px */
+  BB.journeyBox = () => `<div class="box-inner absolute left-0 top-[-106px] h-[336px] w-[309px]">${BB.quietBox('journey')}</div>`;
 
   /* ---------- Message a midwife (bottom sheet) ---------- */
 

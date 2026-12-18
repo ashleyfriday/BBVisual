@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="199" height="91" viewBox="0 0 199 91" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Cord on the box">
+<g clip-path="url(#clip0_0_4)">
+<path id="Cord" d="M-12 72C33 69.3 85 70.6 109 49C129 31 123 11 106 11C89 11 83 31 103 49C127 70.6 167 60 211 46" stroke-width="12" stroke-linejoin="round" stroke="#BADA39"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<path d="M0 0H199V85C199 88.3137 196.314 91 193 91H6C2.6863 91 0 88.3137 0 85V0Z" fill="white"/>
+</clipPath>
+</defs>
+</svg>
